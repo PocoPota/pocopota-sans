@@ -16,10 +16,10 @@ uv（Python の環境）と bun（フロントエンドのパッケージ管理�
 
 `dev.sh` は、フロントエンドの依存関係を入れ（`bun install`）、サーバー（`server.py`、ポート 8765）と Vite の開発サーバー（ポート 5173）をまとめて起動します。
 
-書き出したソースから可変 TTF を作るときは、リポジトリの直下で次のコマンドを使います。TTF は `variable_ttf/PocoPotaSans-VF.ttf` にできます。
+書き出したソースから可変フォントを作るときは、リポジトリの直下で次のコマンドを使います。`build/` に、可変 TTF（`PocoPotaSans-VF.ttf`）と、Web 用に圧縮した woff2（`PocoPotaSans-VF.woff2`）ができます。`build/` はビルドのたびに作り直します。
 
 ```
-uv run fontmake -m sources/PocoPotaSans.designspace -o variable
+./build.sh
 ```
 
 ## 2. 全体像

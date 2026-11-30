@@ -406,6 +406,6 @@ feature salt {
 | 確かめること | 方法 |
 | --- | --- |
 | 保存と読み込みで形が変わらない | P の部品を描いて保存し、読み込み直すと同じ形に戻る |
-| 書き出したソースがビルドできる | `fontmake -m sources/PocoPotaSans.designspace -o variable` がエラーなく通る |
+| 書き出したソースがビルドできる | `./build.sh` がエラーなく通り、`build/` に可変 TTF と woff2 ができる |
 | プレビューが可変フォントと同じ形になる | ビルドした TTF を `fontTools.varLib.instancer` で軸の値ごとに固定し、点の座標が 3.5 の式の値と一致する |
 | カラーと味が入る | ビルドした TTF に COLR（v0）と CPAL があり、`hb-shape --features=ss01` が `P.matcha` を返す |
