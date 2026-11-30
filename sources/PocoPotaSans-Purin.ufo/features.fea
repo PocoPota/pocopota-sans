@@ -1,0 +1,23 @@
+languagesystem DFLT dflt;
+
+@base = [P O C T A p o c t a];
+@matcha = [P.matcha O.matcha C.matcha T.matcha A.matcha p.matcha o.matcha c.matcha t.matcha a.matcha];
+@milk = [P.milk O.milk C.milk T.milk A.milk p.milk o.milk c.milk t.milk a.milk];
+@choco = [P.choco O.choco C.choco T.choco A.choco p.choco o.choco c.choco t.choco a.choco];
+
+feature ss01 { featureNames { name "Matcha"; }; sub @base by @matcha; } ss01;
+feature ss02 { featureNames { name "Milk Pudding"; }; sub @base by @milk; } ss02;
+feature ss03 { featureNames { name "Choco Pudding"; }; sub @base by @choco; } ss03;
+
+feature salt {
+  sub P from [P.matcha P.milk P.choco];
+  sub O from [O.matcha O.milk O.choco];
+  sub C from [C.matcha C.milk C.choco];
+  sub T from [T.matcha T.milk T.choco];
+  sub A from [A.matcha A.milk A.choco];
+  sub p from [p.matcha p.milk p.choco];
+  sub o from [o.matcha o.milk o.choco];
+  sub c from [c.matcha c.milk c.choco];
+  sub t from [t.matcha t.milk t.choco];
+  sub a from [a.matcha a.milk a.choco];
+} salt;

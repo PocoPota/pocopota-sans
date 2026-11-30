@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="MELT" name="Melt" minimum="0" maximum="100" default="0">
+      <labelname xml:lang="ja">とろけ</labelname>
+    </axis>
+    <axis tag="PDNG" name="Pudding" minimum="0" maximum="100" default="0">
+      <labelname xml:lang="ja">プリン化</labelname>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="PocoPotaSans-Regular.ufo" name="regular" familyname="PocoPota Sans" stylename="Regular">
+      <location>
+        <dimension name="Melt" xvalue="0"/>
+        <dimension name="Pudding" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="PocoPotaSans-Melting.ufo" name="melting" familyname="PocoPota Sans" stylename="Melting">
+      <location>
+        <dimension name="Melt" xvalue="100"/>
+        <dimension name="Pudding" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="PocoPotaSans-Purin.ufo" name="purin" familyname="PocoPota Sans" stylename="Purin">
+      <location>
+        <dimension name="Melt" xvalue="0"/>
+        <dimension name="Pudding" xvalue="100"/>
+      </location>
+    </source>
+    <source filename="PocoPotaSans-MeltingPurin.ufo" name="meltpurin" familyname="PocoPota Sans" stylename="MeltingPurin">
+      <location>
+        <dimension name="Melt" xvalue="100"/>
+        <dimension name="Pudding" xvalue="100"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance familyname="PocoPota Sans" stylename="Regular">
+      <location>
+        <dimension name="Melt" xvalue="0"/>
+        <dimension name="Pudding" xvalue="0"/>
+      </location>
+    </instance>
+    <instance familyname="PocoPota Sans" stylename="Melting">
+      <location>
+        <dimension name="Melt" xvalue="100"/>
+        <dimension name="Pudding" xvalue="0"/>
+      </location>
+    </instance>
+    <instance familyname="PocoPota Sans" stylename="Purin">
+      <location>
+        <dimension name="Melt" xvalue="0"/>
+        <dimension name="Pudding" xvalue="100"/>
+      </location>
+    </instance>
+    <instance familyname="PocoPota Sans" stylename="MeltingPurin">
+      <location>
+        <dimension name="Melt" xvalue="100"/>
+        <dimension name="Pudding" xvalue="100"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>
