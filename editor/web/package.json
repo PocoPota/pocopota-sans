@@ -1,0 +1,16 @@
+{
+  "name": "pocopota-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^5.3.0"
+  }
+}

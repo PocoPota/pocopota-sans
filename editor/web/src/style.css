@@ -1,0 +1,148 @@
+/*
+  色の意味
+  --all  : すべてのマスターに効く操作（構造モード）
+  --one  : 選んでいるマスターだけに効く操作（形モード）
+  --accent はいまのモードの色。選んだ点・範囲選択・編集対象の表示に使う。
+*/
+:root {
+  color-scheme: dark;
+  --canvas: #141518;
+  --panel: rgba(30, 32, 37, 0.72);
+  --panel-solid: #1e2025;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #e7e5e0;
+  --muted: #8d8f96;
+  --faint: #5b5e66;
+  --control: rgba(255, 255, 255, 0.06);
+  --control-on: rgba(255, 255, 255, 0.14);
+  --all: #79a2ff;
+  --one: #ffa25c;
+  --accent: var(--all);
+  --ok: #6fcf97;
+  --r: 6px;
+}
+body.mode-shape { --accent: var(--one); }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; height: 100vh; overflow: hidden; display: grid;
+  grid-template: "tool tool tool" auto "list . side" 1fr "status status status" auto / auto 1fr 320px;
+  gap: 8px; padding: 8px;
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  color: var(--text); background: var(--canvas);
+}
+kbd { font: 10px/1 ui-monospace, monospace; color: var(--muted); margin-left: 3px; }
+h2 { margin: 0 0 10px; font-size: 11px; font-weight: 600; color: var(--muted); }
+
+/* 編集領域は画面いっぱいに敷き、パネルをその上に重ねる */
+#canvas-wrap { grid-area: 1 / 1 / -1 / -1; margin: -8px; z-index: 0; }
+#canvas { width: 100%; height: 100%; display: block; }
+/* パネルの半透明の面は、下の輪郭と重なっても文字を読めるようにするためのもの */
+#toolbar, #glyph-list, #side {
+  z-index: 1; background: var(--panel); border-radius: 10px;
+  backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+#status { z-index: 1; }
+
+/* ---- ツールバー ---- */
+#toolbar { grid-area: tool; display: flex; align-items: flex-end; gap: 14px; padding: 8px 12px 10px; }
+.tb-group { display: flex; flex-direction: column; gap: 4px; }
+.tb-label { font-size: 10px; color: var(--muted); padding-left: 2px; }
+.spacer { flex: 1; }
+.seg { display: inline-flex; gap: 2px; }
+.seg button {
+  font: inherit; color: var(--text); background: transparent; border: 0;
+  padding: 5px 10px; border-radius: 4px; cursor: pointer; white-space: nowrap;
+}
+.seg button:hover:not(:disabled) { background: var(--control); }
+.seg button.on { background: var(--control-on); }
+.seg button:disabled { color: var(--faint); cursor: default; }
+/* マスターのボタン: 面は表示しているマスター、色は編集が効くマスター */
+[data-master] { color: var(--muted) !important; }
+[data-master].hit { color: var(--accent) !important; }
+/* モードのボタンは、それぞれが効く範囲の色で示す */
+[data-mode="structure"].on { color: var(--all); }
+[data-mode="shape"].on { color: var(--one); }
+#advance {
+  width: 72px; font: inherit; color: var(--text); padding: 4px 2px;
+  background: transparent; border: 0; border-bottom: 1px solid var(--faint); border-radius: 0;
+}
+#advance:focus { outline: none; border-bottom-color: var(--one); }
+#advance:disabled { color: var(--faint); }
+button.primary {
+  font: inherit; font-weight: 600; color: #111; background: var(--text);
+  border: 0; border-radius: var(--r); padding: 7px 14px; cursor: pointer;
+}
+button.primary kbd { color: #555; }
+
+/* ---- グリフの一覧 ---- */
+#glyph-list { grid-area: list; width: 72px; display: flex; flex-direction: column; gap: 2px; padding: 6px; overflow-y: auto; }
+.glyph-item {
+  font: inherit; color: var(--text); display: flex; flex-direction: column; align-items: center;
+  padding: 4px 2px; border: 0; border-radius: var(--r); background: transparent; cursor: pointer;
+}
+.glyph-item:hover { background: var(--control); }
+.glyph-item.on { background: var(--control-on); }
+.glyph-item .thumb { width: 52px; height: 52px; display: grid; place-items: center; }
+.glyph-item .thumb svg { width: 100%; height: 100%; fill: var(--text); }
+.glyph-item .thumb .empty { font-size: 26px; color: var(--faint); }  /* まだ描いていないグリフ */
+.glyph-item .name { font-size: 10px; line-height: 1; color: var(--muted); margin-top: -6px; }
+
+/* ---- 編集領域の中身 ---- */
+.metric { stroke: rgba(255, 255, 255, 0.07); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.metric.base, .metric.adv { stroke: rgba(255, 255, 255, 0.2); }
+.metric.adv { stroke-dasharray: 4 3; }
+.metric-label { font-size: 10px; fill: var(--faint); text-anchor: end; user-select: none; pointer-events: none; }
+.metric-label.adv { text-anchor: middle; }
+.other-part { fill: rgba(255, 255, 255, 0.06); }
+.current-part {
+  fill: color-mix(in srgb, var(--accent) 14%, transparent);
+  stroke: var(--text); stroke-width: 1.3; vector-effect: non-scaling-stroke;
+}
+.handle { stroke: #6a6d75; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.arrow { fill: var(--ok); }      /* 輪郭の向き（始点から次の点へ） */
+.start { fill: none; stroke: var(--ok); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.pt { stroke: var(--text); stroke-width: 1.3; vector-effect: non-scaling-stroke; cursor: pointer; }
+.pt.on { fill: var(--canvas); }
+.pt.off { fill: #6a6d75; stroke: none; }
+.pt.selected { fill: var(--accent); stroke: var(--accent); }
+.marquee { fill: color-mix(in srgb, var(--accent) 10%, transparent); stroke: var(--accent); stroke-dasharray: 4 3; }
+
+/* ---- 右のパネル ---- */
+#side { grid-area: side; display: flex; flex-direction: column; overflow-y: auto; }
+#side section { padding: 12px; }
+.slider { display: grid; grid-template-columns: 40px 1fr 28px; align-items: center; gap: 8px; margin-bottom: 4px; }
+.slider .axis { font: 600 11px ui-monospace, monospace; color: var(--muted); }
+.slider input { accent-color: var(--text); }
+.slider output { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.flavors { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
+.flavor {
+  font: inherit; font-size: 12px; color: var(--text); display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 8px 4px 6px; border: 0; border-radius: var(--r); background: transparent; cursor: pointer;
+}
+.flavor i { width: 10px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15); }  /* その味の本体の色 */
+.flavor.on { background: var(--control-on); }
+#preview-view .single { height: 230px; display: grid; place-items: center; }
+#preview-view .single svg { width: 100%; height: 100%; }
+#preview-view .placeholder { color: var(--faint); font-size: 12px; }
+#preview-view .row { height: 44px; margin-top: 6px; }
+#preview-view .row svg { width: 100%; height: 100%; }
+.pal-grid { display: grid; grid-template-columns: auto repeat(2, 1fr); gap: 6px 6px; align-items: center; }
+.pal-head { font-size: 11px; color: var(--muted); text-align: center; }
+.pal-row { font-size: 12px; padding-right: 4px; }
+.pal-grid input[type=color] {
+  width: 100%; height: 22px; padding: 0; border: 0; background: none; cursor: pointer;
+}
+.pal-grid input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+.pal-grid input[type=color]::-webkit-color-swatch { border: 0; border-radius: 2px; }
+
+/* ---- ステータスバー ---- */
+#status { grid-area: status; display: flex; gap: 14px; align-items: center; padding: 0 4px; font-size: 12px; color: var(--muted); }
+.save-state { color: var(--ok); white-space: nowrap; }
+.save-state.dirty { color: var(--one); }
+
+/* 下敷きの文字（Outfit）。大きさを比べるためのもので、編集はできない */
+.ref-glyph {
+  font-family: "Outfit Variable", sans-serif; font-weight: 400;
+  fill: rgba(255, 255, 255, 0.07); pointer-events: none; user-select: none;
+}
