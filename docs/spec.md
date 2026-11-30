@@ -1,4 +1,4 @@
-# PocoPota Sans 仕様書（初期案）
+# PocoPota Sans 仕様書
 
 ## 1. 概要
 
