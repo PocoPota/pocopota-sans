@@ -116,7 +116,7 @@
 <section class="block">
   <div class="wrap">
     <h2>プリンになる</h2>
-    <p class="desc">プリン軸（PDNG）を上げると、文字がプリンの形に変わり、上からカラメルが垂れてきます。2つの軸は一緒に動かせます。</p>
+    <p class="desc">プリン軸（PDNG）を上げると、文字がプリンの形に変わり、上からカラメルが垂れてきます。</p>
     <div class="steps" id="pdng-steps"></div>
     <div class="pp play-word pudding" id="pdng-play" aria-label="マウスを載せるとプリンになる見本"></div>
     <p class="hint">↑ 1文字ずつ、マウスを載せるとプリンになります。</p>
@@ -192,7 +192,8 @@ h1:hover {
   // 段階の見本：軸の値を固定して並べる
   const steps = (el, tag) => {
     $(el).innerHTML = [0, 25, 50, 75, 100].map((v) => {
-      const s = tag === "MELT" ? `"MELT" ${v}, "PDNG" 0` : `"MELT" 0, "PDNG" ${v}`;
+      // style 属性は二重引用符で囲むので、軸の名前は一重引用符で書く
+      const s = tag === "MELT" ? `'MELT' ${v}, 'PDNG' 0` : `'MELT' 0, 'PDNG' ${v}`;
       return `<div class="step"><div class="pp" style="font-variation-settings:${s}">Pa</div><span>${tag} ${v}</span></div>`;
     }).join("");
   };
