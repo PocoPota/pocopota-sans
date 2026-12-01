@@ -110,7 +110,11 @@ def self_intersects(poly):
     def orient(a, b, c):
         return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
     n = len(poly)
-    segs = [(poly[i], poly[(i + 1) % n]) for i in range(n)]
+    # 長さがほぼ 0 の線分（口や穴が1点に集まった所）は、計算の誤差で交差と判定されるので外す
+    segs = [(poly[i], poly[(i + 1) % n]) for i in range(n)
+            if math.dist(poly[i], poly[(i + 1) % n]) > 1e-3]
+    n = len(segs)
+    eps = 1e-6
     for i in range(n):
         a, b = segs[i]
         for j in range(i + 2, n):
@@ -119,7 +123,7 @@ def self_intersects(poly):
             c, d = segs[j]
             if max(a[0], b[0]) < min(c[0], d[0]) or max(c[0], d[0]) < min(a[0], b[0]):
                 continue
-            if orient(a, b, c) * orient(a, b, d) < 0 and orient(c, d, a) * orient(c, d, b) < 0:
+            if orient(a, b, c) * orient(a, b, d) < -eps and orient(c, d, a) * orient(c, d, b) < -eps:
                 return True
     return False
 
