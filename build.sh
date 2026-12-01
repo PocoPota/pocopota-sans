@@ -3,6 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 rm -rf build
-uv run fontmake -m sources/PocoPotaSans.designspace -o variable --output-dir build --verbose WARNING
+# 穴が消える補間状態で丸め誤差による微小な輪郭交差を避ける。
+uv run fontmake -m sources/PocoPotaSans.designspace -o variable --no-optimize-gvar --output-dir build --verbose WARNING
 uv run fonttools ttLib.woff2 compress build/PocoPotaSans-VF.ttf
 ls -l build

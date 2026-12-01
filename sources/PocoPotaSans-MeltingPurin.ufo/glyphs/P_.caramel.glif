@@ -19,17 +19,17 @@
       <point x="206.8813" y="382.277"/>
       <point x="185.821" y="332.6132"/>
       <point x="170.5924" y="300.2941" type="curve"/>
-      <point x="193.4488" y="272.8322"/>
-      <point x="201.5341" y="238.67"/>
-      <point x="208" y="202" type="curve" smooth="yes"/>
-      <point x="218.4335" y="142.8288"/>
-      <point x="208.0142" y="60.0"/>
-      <point x="270" y="60" type="curve" smooth="yes"/>
-      <point x="335.7776" y="60.0"/>
-      <point x="318.4953" y="154.1643"/>
-      <point x="349" y="207" type="curve" smooth="yes"/>
-      <point x="378.5251" y="258.1389"/>
-      <point x="405.2913" y="323.0"/>
+      <point x="190.6553" y="265.5442"/>
+      <point x="209.2106" y="226.6463"/>
+      <point x="217" y="190" type="curve" smooth="yes"/>
+      <point x="228.6611" y="135.1388"/>
+      <point x="220.4578" y="73.0"/>
+      <point x="275" y="73" type="curve" smooth="yes"/>
+      <point x="335.1139" y="73.0"/>
+      <point x="320.7087" y="164.266"/>
+      <point x="350" y="215" type="curve" smooth="yes"/>
+      <point x="378.3397" y="264.0858"/>
+      <point x="407.8509" y="323.0"/>
       <point x="464" y="323" type="curve"/>
       <point x="464" y="323"/>
       <point x="464" y="323"/>
