@@ -1,0 +1,35 @@
+# v から始まるタグ（例：v1.0.0）をプッシュすると、フォントをビルドして Release に添える
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: ./build.sh
+      - name: フォントとライセンスを zip にまとめる
+        run: |
+          name="PocoPotaSans-${GITHUB_REF_NAME}"
+          mkdir "$name"
+          cp build/PocoPotaSans-VF.ttf build/PocoPotaSans-VF.woff2 OFL.txt "$name/"
+          zip -r "$name.zip" "$name"
+      - name: Release を作る
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "PocoPotaSans-${GITHUB_REF_NAME}.zip" \
+            --title "PocoPota Sans ${GITHUB_REF_NAME}" \
+            --notes "とろけて、プリンになるカラー・バリアブルフォント。
+
+          zip の中身：PocoPotaSans-VF.ttf（アプリ用）、PocoPotaSans-VF.woff2（Web 用）、OFL.txt（ライセンス）
+
+          デモ：https://pocopota.github.io/pocopota-sans/
+          ライセンス：SIL Open Font License, Version 1.1"
