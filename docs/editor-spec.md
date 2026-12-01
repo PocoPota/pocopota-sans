@@ -22,7 +22,7 @@ PocoPota エディタはPocoPota Sans のグリフを描くための、ブラウ
 | --- | --- |
 | em の大きさ（`unitsPerEm`） | 1000 |
 | 縦方向の基準値 | `ascender` 800、`descender` -200、`capHeight` 700、`xHeight` 500 |
-| 軸 | `MELT`（名前 Melt、日本語名 とろけ）、`PDNG`（名前 Pudding、日本語名 プリン化）。どちらも 0〜100、既定値 0 |
+| 軸 | `MELT`（名前 Melt、日本語名 とろけ）、`PDNG`（名前 Pudding、日本語名 プリン）。どちらも 0〜100、既定値 0 |
 | マスター | `regular`（MELT 0、PDNG 0）、`melting`（MELT 100、PDNG 0）、`purin`（MELT 0、PDNG 100）、`meltpurin`（MELT 100、PDNG 100） |
 | 名前付きインスタンス | Regular、Melting、Purin、MeltingPurin（各マスターと同じ位置） |
 | 部品（下から重ねる順） | `body`、`caramel` |
@@ -186,7 +186,7 @@ designspace は軸、マスター（UFO のファイルと軸上の位置）、�
       <labelname xml:lang="ja">とろけ</labelname>
     </axis>
     <axis tag="PDNG" name="Pudding" minimum="0" default="0" maximum="100">
-      <labelname xml:lang="ja">プリン化</labelname>
+      <labelname xml:lang="ja">プリン</labelname>
     </axis>
   </axes>
   <sources>

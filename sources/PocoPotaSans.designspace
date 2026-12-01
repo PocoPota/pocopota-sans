@@ -5,7 +5,7 @@
       <labelname xml:lang="ja">とろけ</labelname>
     </axis>
     <axis tag="PDNG" name="Pudding" minimum="0" maximum="100" default="0">
-      <labelname xml:lang="ja">プリン化</labelname>
+      <labelname xml:lang="ja">プリン</labelname>
     </axis>
   </axes>
   <sources>

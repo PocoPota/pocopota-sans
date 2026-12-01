@@ -32,7 +32,7 @@ FEATURE_NAMES = {"matcha": "Matcha", "milk": "Milk Pudding", "choco": "Choco Pud
 # マスター: (ID, styleName, MELT, PDNG)
 MASTERS = [("regular", "Regular", 0, 0), ("melting", "Melting", 100, 0), ("purin", "Purin", 0, 100),
            ("meltpurin", "MeltingPurin", 100, 100)]
-AXES = [("MELT", "Melt", "とろけ"), ("PDNG", "Pudding", "プリン化")]
+AXES = [("MELT", "Melt", "とろけ"), ("PDNG", "Pudding", "プリン")]
 
 # 色の初期値（仮）
 DEFAULT_PALETTE = {
