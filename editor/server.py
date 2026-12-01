@@ -18,6 +18,10 @@ SOURCES = ROOT / "sources"
 PORT = 8765
 
 FAMILY = "PocoPota Sans"
+COPYRIGHT = "Copyright 2026 PocoPota (https://github.com/PocoPota/pocopota-sans)"
+LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
+           "This license is available with a FAQ at: https://openfontlicense.org")
+LICENSE_URL = "https://openfontlicense.org"
 UNITS_PER_EM = 1000
 METRICS = {"ascender": 800, "descender": -200, "capHeight": 700, "xHeight": 500}
 DEFAULT_ADVANCE = 600
@@ -217,6 +221,9 @@ def build_font(project: dict, master_id: str, style: str, features: str) -> ufoL
     font.info.familyName = FAMILY
     font.info.styleName = style
     font.info.unitsPerEm = UNITS_PER_EM
+    font.info.copyright = COPYRIGHT
+    font.info.openTypeNameLicense = LICENSE
+    font.info.openTypeNameLicenseURL = LICENSE_URL
     for key, value in METRICS.items():
         setattr(font.info, key, value)
 
