@@ -183,9 +183,11 @@ designspace は軸、マスター（UFO のファイルと軸上の位置）、�
 <designspace format="5.0">
   <axes>
     <axis tag="MELT" name="Melt" minimum="0" default="0" maximum="100">
+      <labelname xml:lang="en">Melt</labelname>
       <labelname xml:lang="ja">とろけ</labelname>
     </axis>
     <axis tag="PDNG" name="Pudding" minimum="0" default="0" maximum="100">
+      <labelname xml:lang="en">Pudding</labelname>
       <labelname xml:lang="ja">プリン</labelname>
     </axis>
   </axes>

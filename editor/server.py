@@ -273,7 +273,7 @@ def build_designspace() -> DesignSpaceDocument:
     doc = DesignSpaceDocument()
     for tag, name, ja in AXES:
         doc.addAxis(AxisDescriptor(tag=tag, name=name, minimum=0, default=0, maximum=100,
-                                   labelNames={"ja": ja}))
+                                   labelNames={"en": name, "ja": ja}))
     for master_id, style, melt, pdng in MASTERS:
         location = {"Melt": melt, "Pudding": pdng}
         doc.addSource(SourceDescriptor(filename=ufo_path(style).name, name=master_id,
