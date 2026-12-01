@@ -6,6 +6,16 @@
 
 **デモ：https://pocopota.github.io/pocopota-sans/**
 
+## ダウンロード
+
+[Releases の最新版](https://github.com/PocoPota/pocopota-sans/releases/latest) から、zip をダウンロードしてください。中身は次のとおりです。
+
+| ファイル | 用途 |
+| --- | --- |
+| `PocoPotaSans-VF.ttf` | アプリにインストールして使う |
+| `PocoPotaSans-VF.woff2` | Web で使う |
+| `OFL.txt` | ライセンス |
+
 収録文字は P O C T A p o c t a とスペースです。それ以外の文字は、ほかのフォントで表示されます。
 
 ## とろける
@@ -63,7 +73,7 @@ Illustrator などのアプリでは、可変フォントの軸のスライダ�
 
 ## ビルド
 
-フォントのファイルは、`sources/` のソース（UFO と designspace）から作ります。[uv](https://docs.astral.sh/uv/) が必要です。
+フォントのファイルは、`sources/` のソース（UFO と designspace）から作ります。自分でビルドするときは、次のコマンドを使います。[uv](https://docs.astral.sh/uv/) が必要です。
 
 ```
 ./build.sh

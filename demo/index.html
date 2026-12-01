@@ -60,6 +60,11 @@
   .flavor.on { border-color: var(--ink); }
   .flavor i { width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(var(--c) 0 45%, var(--b) 45%); box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
   .hint { font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .download { display: inline-block; margin-top: 30px; padding: 10px 20px; border-radius: 999px; background: var(--ink); color: var(--paper);
+              text-decoration: none; font-size: 15px; font-weight: 600; }
+  .download:hover { opacity: .85; }
+  .download small { font-weight: normal; opacity: .75; margin-left: 6px; }
+  dd a { color: inherit; }
 
   /* ---- 区画 ---- */
   section.block { padding: 88px 0; border-top: 1px solid var(--line); }
@@ -118,6 +123,7 @@
       <button class="flavor" data-f="f-ss03" style="--b:#a8724d;--c:#4a2616"><i></i>チョコ</button>
     </div>
   </div>
+  <div><a class="download" href="https://github.com/PocoPota/pocopota-sans/releases/latest">フォントをダウンロード<small>無料・OFL</small></a></div>
 </header>
 
 <section class="block">
@@ -176,6 +182,7 @@ h1:hover {
         <dt>プリン軸</dt><dd><code>PDNG</code>　0〜100</dd>
         <dt>味</dt><dd><code>ss01</code> 抹茶、<code>ss02</code> ミルク、<code>ss03</code> チョコ</dd>
         <dt>形式</dt><dd>可変フォント（TrueType）、カラーは COLRv0・CPAL</dd>
+        <dt>ダウンロード</dt><dd><a href="https://github.com/PocoPota/pocopota-sans/releases/latest">GitHub の Releases</a> から、TTF と woff2 を入手できます</dd>
         <dt>対応していない環境</dt><dd>カラー非対応では文字色の1色、可変非対応では通常の形で表示されます</dd>
       </dl>
     </div>
