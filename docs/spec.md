@@ -16,7 +16,7 @@ PocoPota Sans（ぽこぽたさんず）は、「PocoPotaさん」の複数形�
 | 項目 | 値 |
 | --- | --- |
 | 収録文字 | P O C T A p o c t a、スペース（10文字＋スペース） |
-| 味 | ノーマル、抹茶、ミルクプリン、チョコプリンの4種 |
+| 味 | ノーマル、抹茶、ミルク、チョコの4種 |
 | カラーグリフ | 10文字×4味＝40グリフ |
 | 軸 | `MELT`（とろけ）、`PDNG`（プリン）。どちらも0〜100、既定値0 |
 | マスター | 4つ：通常（0,0）、とろけ（100,0）、プリン（0,100）、とろけプリン（100,100） |
@@ -106,8 +106,8 @@ TrueTypeアウトライン（`glyf`）のバリアブルフォントに、COLRv0
 
 ```fea
 feature ss01 { featureNames { name "Matcha"; }; sub @base by @matcha; } ss01;
-feature ss02 { featureNames { name "Milk Pudding"; };  sub @base by @milk;  } ss02;
-feature ss03 { featureNames { name "Choco Pudding"; }; sub @base by @choco; } ss03;
+feature ss02 { featureNames { name "Milk"; };  sub @base by @milk;  } ss02;
+feature ss03 { featureNames { name "Choco"; }; sub @base by @choco; } ss03;
 feature salt {  # 字形パネル用の候補
   sub P from [P.matcha P.milk P.choco];
   sub O from [O.matcha O.milk O.choco];

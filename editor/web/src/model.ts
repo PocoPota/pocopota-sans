@@ -12,7 +12,7 @@ export const MASTER_LABEL: Record<MasterId, string> = {
 };
 export const FLAVORS: Flavor[] = ["normal", "matcha", "milk", "choco"];
 export const FLAVOR_LABEL: Record<Flavor, string> = {
-  normal: "ノーマル", matcha: "抹茶", milk: "ミルクプリン", choco: "チョコプリン",
+  normal: "ノーマル", matcha: "抹茶", milk: "ミルク", choco: "チョコ",
 };
 export const PARTS: Part[] = ["body", "caramel"]; // 下から重ねる順
 export const PART_LABEL: Record<Part, string> = { body: "本体", caramel: "カラメル" };

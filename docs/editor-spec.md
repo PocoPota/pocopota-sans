@@ -26,7 +26,7 @@ PocoPota エディタはPocoPota Sans のグリフを描くための、ブラウ
 | マスター | `regular`（MELT 0、PDNG 0）、`melting`（MELT 100、PDNG 0）、`purin`（MELT 0、PDNG 100）、`meltpurin`（MELT 100、PDNG 100） |
 | 名前付きインスタンス | Regular、Melting、Purin、MeltingPurin（各マスターと同じ位置） |
 | 部品（下から重ねる順） | `body`、`caramel` |
-| 味（スタイルセット） | ノーマル（接尾辞なし）、抹茶 `matcha`（`ss01`）、ミルクプリン `milk`（`ss02`）、チョコプリン `choco`（`ss03`） |
+| 味（スタイルセット） | ノーマル（接尾辞なし）、抹茶 `matcha`（`ss01`）、ミルク `milk`（`ss02`）、チョコ `choco`（`ss03`） |
 | パレットの色番号 | 味の番号×部品の数＋部品の番号（味と部品は上の順に 0 から数える） |
 | 新しいグリフの字幅 | 600 |
 | `space` の字幅 | 250 |
@@ -377,8 +377,8 @@ languagesystem DFLT dflt;
 @choco  = [P.choco O.choco C.choco T.choco A.choco p.choco o.choco c.choco t.choco a.choco];
 
 feature ss01 { featureNames { name "Matcha"; }; sub @base by @matcha; } ss01;
-feature ss02 { featureNames { name "Milk Pudding"; }; sub @base by @milk; } ss02;
-feature ss03 { featureNames { name "Choco Pudding"; }; sub @base by @choco; } ss03;
+feature ss02 { featureNames { name "Milk"; }; sub @base by @milk; } ss02;
+feature ss03 { featureNames { name "Choco"; }; sub @base by @choco; } ss03;
 
 feature salt {
   sub P from [P.matcha P.milk P.choco];

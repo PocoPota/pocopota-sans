@@ -6,8 +6,8 @@ languagesystem DFLT dflt;
 @choco = [P.choco O.choco C.choco T.choco A.choco p.choco o.choco c.choco t.choco a.choco];
 
 feature ss01 { featureNames { name "Matcha"; }; sub @base by @matcha; } ss01;
-feature ss02 { featureNames { name "Milk Pudding"; }; sub @base by @milk; } ss02;
-feature ss03 { featureNames { name "Choco Pudding"; }; sub @base by @choco; } ss03;
+feature ss02 { featureNames { name "Milk"; }; sub @base by @milk; } ss02;
+feature ss03 { featureNames { name "Choco"; }; sub @base by @choco; } ss03;
 
 feature salt {
   sub P from [P.matcha P.milk P.choco];

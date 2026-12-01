@@ -198,7 +198,7 @@ sources/
 
 | キー | 中身 | 値の例 |
 | --- | --- | --- |
-| `com.github.googlei18n.ufo2ft.colorPalettes` | パレットの配列（→ CPAL）。パレットは1つで、色番号の順に RGBA（各 0〜1 の小数）を並べる。色番号 = 味の番号 × 2 + 部品の番号（味はノーマル・抹茶・ミルクプリン・チョコプリンの順、部品は本体・カラメルの順に 0 から数える） | `[[[0.9647, 0.851, 0.5412, 1.0], [0.5412, 0.2941, 0.1098, 1.0], …]]` |
+| `com.github.googlei18n.ufo2ft.colorPalettes` | パレットの配列（→ CPAL）。パレットは1つで、色番号の順に RGBA（各 0〜1 の小数）を並べる。色番号 = 味の番号 × 2 + 部品の番号（味はノーマル・抹茶・ミルク・チョコの順、部品は本体・カラメルの順に 0 から数える） | `[[[0.9647, 0.851, 0.5412, 1.0], [0.5412, 0.2941, 0.1098, 1.0], …]]` |
 | `com.github.googlei18n.ufo2ft.colorLayers` | グリフ名ごとに、重ねるレイヤーグリフと色番号の組を、下から順に並べたもの（→ COLR） | `{"P": [["P.body", 0], ["P.caramel", 1]], "P.matcha": [["P.body", 2], ["P.caramel", 3]], …}` |
 
 `P` と `P.matcha` は同じレイヤーグリフを指し、色番号だけが違います。形を共有しているので、軸で変形しても4つの味は同じ形になります。
@@ -218,8 +218,8 @@ languagesystem DFLT dflt;
 @choco = [P.choco O.choco C.choco T.choco A.choco p.choco o.choco c.choco t.choco a.choco];
 
 feature ss01 { featureNames { name "Matcha"; }; sub @base by @matcha; } ss01;
-feature ss02 { featureNames { name "Milk Pudding"; }; sub @base by @milk; } ss02;
-feature ss03 { featureNames { name "Choco Pudding"; }; sub @base by @choco; } ss03;
+feature ss02 { featureNames { name "Milk"; }; sub @base by @milk; } ss02;
+feature ss03 { featureNames { name "Choco"; }; sub @base by @choco; } ss03;
 
 feature salt {
   sub P from [P.matcha P.milk P.choco];
@@ -242,7 +242,7 @@ feature salt {
 
 使う側は、次の方法で味を選びます。
 
-- Web：CSS で `font-feature-settings: "ss01";`（抹茶）のように指定する。`ss02` はミルクプリン、`ss03` はチョコプリン。
+- Web：CSS で `font-feature-settings: "ss01";`（抹茶）のように指定する。`ss02` はミルク、`ss03` はチョコ。
 - Illustrator などのアプリ：OpenType パネルでスタイルセットを選ぶか、字形パネルで1文字ずつ異体字を選ぶ（`salt` の候補）。
 
 ### 3.5 designspace

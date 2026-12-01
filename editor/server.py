@@ -31,7 +31,7 @@ GLYPHS = [("P", 0x50), ("O", 0x4F), ("C", 0x43), ("T", 0x54), ("A", 0x41),
           ("p", 0x70), ("o", 0x6F), ("c", 0x63), ("t", 0x74), ("a", 0x61)]
 PARTS = ["body", "caramel"]
 FLAVORS = ["normal", "matcha", "milk", "choco"]  # normal は接尾辞なし
-FEATURE_NAMES = {"matcha": "Matcha", "milk": "Milk Pudding", "choco": "Choco Pudding"}
+FEATURE_NAMES = {"matcha": "Matcha", "milk": "Milk", "choco": "Choco"}
 
 # マスター: (ID, styleName, MELT, PDNG)
 MASTERS = [("regular", "Regular", 0, 0), ("melting", "Melting", 100, 0), ("purin", "Purin", 0, 100),
