@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocoPota Sans 確認ページ</title>
+<style>
+  /* ビルドした可変フォント。リポジトリの直下で Web サーバーを立てて開く（README 参照） */
+  @font-face {
+    font-family: "PocoPota Sans";
+    src: url("../build/PocoPotaSans-VF.woff2") format("woff2"),
+         url("../build/PocoPotaSans-VF.ttf") format("truetype");
+  }
+  :root { --text: #2b2620; --muted: #6b645a; --line: rgba(0,0,0,.08); --melt: 0; --pdng: 0; --bg: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 -apple-system, "Hiragino Sans", sans-serif; color: var(--text); background: #fff; }
+  header { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 18px 24px; align-items: flex-end;
+           padding: 12px 24px; background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); }
+  h1 { font-size: 16px; margin: 0; align-self: center; }
+  .group { display: flex; flex-direction: column; gap: 3px; }
+  .label { font-size: 11px; color: var(--muted); }
+  .seg { display: inline-flex; gap: 2px; flex-wrap: wrap; }
+  .seg button, .btn { font: inherit; border: 0; background: transparent; padding: 4px 10px; border-radius: 6px; cursor: pointer; color: var(--text); }
+  .seg button:hover, .btn:hover { background: rgba(0,0,0,.05); }
+  .seg button.on, .btn.on { background: rgba(0,0,0,.1); }
+  .slider { display: flex; align-items: center; gap: 8px; font: 600 11px ui-monospace, monospace; color: var(--muted); }
+  .slider input { width: 160px; }
+  .slider output { width: 30px; text-align: right; font-weight: normal; }
+  .status { margin-left: auto; font-size: 12px; color: var(--muted); text-align: right; }
+  .status b.ok { color: #2f7d4f; } .status b.ng { color: #c4282f; }
+  main { padding: 20px 24px 60px; }
+  section { margin-bottom: 36px; }
+  h2 { font-size: 13px; margin: 0 0 8px; }
+  h2 small { font-weight: normal; color: var(--muted); margin-left: 8px; }
+  .stage { background: var(--bg); border-radius: 10px; padding: 20px 24px; }
+  .pp { font-family: "PocoPota Sans", sans-serif; font-variation-settings: "MELT" var(--melt), "PDNG" var(--pdng); line-height: 1.15; }
+  .big { font-size: 160px; outline: none; word-break: break-all; }
+  .f-normal { font-feature-settings: normal; }
+  .f-ss01 { font-feature-settings: "ss01"; }
+  .f-ss02 { font-feature-settings: "ss02"; }
+  .f-ss03 { font-feature-settings: "ss03"; }
+  .sizes div { display: flex; align-items: baseline; gap: 14px; }
+  .sizes span.l { width: 44px; font-size: 11px; color: var(--muted); font-family: -apple-system, sans-serif; }
+  table.flavors { border-collapse: collapse; }
+  table.flavors td, table.flavors th { padding: 2px 12px 2px 0; text-align: left; font-weight: normal; }
+  table.flavors th { font-size: 12px; color: var(--muted); }
+  table.flavors td.pp { font-size: 72px; }
+  .grid { display: grid; grid-template-columns: 50px repeat(5, 1fr); gap: 4px; align-items: center; }
+  .grid .h { font-size: 11px; color: var(--muted); text-align: center; }
+  .grid .r { font-size: 11px; color: var(--muted); text-align: right; padding-right: 6px; }
+  .grid .c { font-size: 64px; text-align: center; background: var(--bg); border-radius: 6px; padding: 4px 0; }
+  .stage.dark, .grid.dark .c { color: #e7e5e0; }
+  p.note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PocoPota Sans 確認ページ</h1>
+  <label class="slider">MELT <input id="melt" type="range" min="0" max="100" value="0"><output id="melt-v">0</output></label>
+  <label class="slider">PDNG <input id="pdng" type="range" min="0" max="100" value="0"><output id="pdng-v">0</output></label>
+  <div class="group"><span class="label">名前付きインスタンス</span>
+    <div class="seg" id="instances">
+      <button data-m="0" data-p="0">Regular</button><button data-m="100" data-p="0">Melting</button>
+      <button data-m="0" data-p="100">Purin</button><button data-m="100" data-p="100">MeltingPurin</button>
+    </div></div>
+  <div class="group"><span class="label">軸の動き</span><div class="seg"><button id="play">自動で往復</button></div></div>
+  <div class="group"><span class="label">味（font-feature-settings）</span>
+    <div class="seg" id="flavors">
+      <button data-f="normal" class="on">ノーマル</button><button data-f="ss01">抹茶 ss01</button>
+      <button data-f="ss02">ミルク ss02</button><button data-f="ss03">チョコ ss03</button>
+    </div></div>
+  <div class="group"><span class="label">背景</span>
+    <div class="seg" id="bgs">
+      <button data-bg="#ffffff" class="on">白</button><button data-bg="#f4efe6">生成り</button><button data-bg="#1e1f23" data-dark="1">黒</button>
+    </div></div>
+  <div class="status" id="status">読み込み中…</div>
+</header>
+<main>
+  <section>
+    <h2>入力して確かめる<small>クリックして文字を書き換えられる。収録文字は P O C T A p o c t a とスペース</small></h2>
+    <div class="stage" id="stage-main"><div class="pp big f-normal" id="big" contenteditable spellcheck="false">PocoPota</div></div>
+  </section>
+
+  <section>
+    <h2>文字の大きさ<small>小さい大きさで、カラメルと本体の区別がつくか</small></h2>
+    <div class="stage sizes" id="stage-sizes">
+      <div><span class="l">96px</span><span class="pp f-normal" style="font-size:96px">POCTA pocta</span></div>
+      <div><span class="l">48px</span><span class="pp f-normal" style="font-size:48px">POCTA pocta PocoPota</span></div>
+      <div><span class="l">24px</span><span class="pp f-normal" style="font-size:24px">POCTA pocta PocoPota PocoPota</span></div>
+      <div><span class="l">14px</span><span class="pp f-normal" style="font-size:14px">POCTA pocta PocoPota PocoPota PocoPota</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>全文字 × 4味<small>ss01〜ss03 の置き換えと、味ごとの色</small></h2>
+    <div class="stage" id="stage-flavors">
+      <table class="flavors">
+        <tr><th>ノーマル</th><td class="pp f-normal">POCTApocta</td></tr>
+        <tr><th>抹茶 ss01</th><td class="pp f-ss01">POCTApocta</td></tr>
+        <tr><th>ミルク ss02</th><td class="pp f-ss02">POCTApocta</td></tr>
+        <tr><th>チョコ ss03</th><td class="pp f-ss03">POCTApocta</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>1文字ずつ味を変える<small>字形パネルで味を選んだときと同じ見え方（ここでは1文字ずつ ss を変えている）</small></h2>
+    <div class="stage" id="stage-mix"><div class="pp" style="font-size:120px" id="mix"></div></div>
+  </section>
+
+  <section>
+    <h2>軸の値の格子<small>横が MELT、縦が PDNG（0・25・50・75・100）。上の味の選択が効く。検査シートと見比べられる</small></h2>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const root = document.documentElement;
+  let flavor = "normal", dark = false, playing = null;
+
+  // 軸の値は CSS 変数で全体に効かせる（格子のセルだけは個別の値を持つ）
+  const setAxes = (m, p) => {
+    root.style.setProperty("--melt", m);
+    root.style.setProperty("--pdng", p);
+    $("#melt").value = m; $("#pdng").value = p;
+    $("#melt-v").textContent = Math.round(m); $("#pdng-v").textContent = Math.round(p);
+  };
+  $("#melt").oninput = (e) => setAxes(+e.target.value, +$("#pdng").value);
+  $("#pdng").oninput = (e) => setAxes(+$("#melt").value, +e.target.value);
+  document.querySelectorAll("#instances button").forEach((b) => b.onclick = () => setAxes(+b.dataset.m, +b.dataset.p));
+
+  // 自動で往復：MELT と PDNG を、周期の違う波でゆっくり動かす
+  $("#play").onclick = () => {
+    if (playing) { cancelAnimationFrame(playing); playing = null; $("#play").classList.remove("on"); return; }
+    $("#play").classList.add("on");
+    const t0 = performance.now();
+    const step = (t) => {
+      const s = (t - t0) / 1000;
+      setAxes(50 - 50 * Math.cos(s * 0.9), 50 - 50 * Math.cos(s * 0.55));
+      playing = requestAnimationFrame(step);
+    };
+    playing = requestAnimationFrame(step);
+  };
+
+  const setFlavor = (f) => {
+    flavor = f;
+    document.querySelectorAll("#flavors button").forEach((b) => b.classList.toggle("on", b.dataset.f === f));
+    document.querySelectorAll("#big, #stage-sizes .pp, #grid .c").forEach((el) => {
+      el.classList.remove("f-normal", "f-ss01", "f-ss02", "f-ss03");
+      el.classList.add("f-" + f);
+    });
+  };
+  document.querySelectorAll("#flavors button").forEach((b) => b.onclick = () => setFlavor(b.dataset.f));
+
+  document.querySelectorAll("#bgs button").forEach((b) => b.onclick = () => {
+    document.querySelectorAll("#bgs button").forEach((x) => x.classList.toggle("on", x === b));
+    root.style.setProperty("--bg", b.dataset.bg);
+    dark = !!b.dataset.dark;
+    document.querySelectorAll(".stage").forEach((s) => s.classList.toggle("dark", dark));
+    $("#grid").classList.toggle("dark", dark);
+  });
+
+  // 1文字ずつ味を変えた行
+  const feats = ["normal", "ss01", "ss02", "ss03"];
+  $("#mix").innerHTML = [..."PocoPota"].map((ch, i) => `<span class="f-${feats[i % 4]}">${ch}</span>`).join("");
+
+  // 軸の値の格子（セルごとに軸の値を固定する）
+  const GRID = [0, 25, 50, 75, 100];
+  let g = '<div></div>' + GRID.map((v) => `<div class="h">MELT ${v}</div>`).join("");
+  for (const p of GRID) {
+    g += `<div class="r">PDNG ${p}</div>`;
+    for (const m of GRID) g += `<div class="c pp f-normal" style="font-variation-settings:'MELT' ${m},'PDNG' ${p}">Pa</div>`;
+  }
+  $("#grid").innerHTML = g;
+
+  // 読み込みの状態とブラウザ
+  document.fonts.load('48px "PocoPota Sans"', "P").then((faces) => {
+    const ok = faces.length > 0;
+    const ua = navigator.userAgent;
+    const browser = /Firefox\//.test(ua) ? "Firefox" : /Edg\//.test(ua) ? "Edge" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "不明";
+    $("#status").innerHTML = `フォント <b class="${ok ? "ok" : "ng"}">${ok ? "読み込み済み" : "読み込めていない"}</b><br>${browser}`;
+  });
+</script>
+</body>
+</html>
