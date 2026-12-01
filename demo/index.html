@@ -4,8 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PocoPota Sans</title>
-<link rel="icon" href="data:,">
-<meta name="description" content="とろけて、プリンになる。POCTA だけのカラー・バリアブルフォント。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PocoPota Sans">
+<meta property="og:description" content="とろけて、プリンになるカラー・バリアブルフォント。収録文字は POCTA だけ。">
+<meta property="og:url" content="https://pocopota.github.io/pocopota-sans/">
+<meta property="og:image" content="https://pocopota.github.io/pocopota-sans/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="とろけて、プリンになるカラー・バリアブルフォント。収録文字は POCTA だけ。">
 <style>
   @font-face {
     font-family: "PocoPota Sans";
@@ -35,7 +44,11 @@
   .hero-word { font-size: clamp(40px, calc((min(100vw, 1120px) - 64px) / 6.8), 150px); outline: none; word-break: break-all; min-height: 1.1em; }
   .lead { font-size: 20px; margin: 18px 0 36px; }
   .lead small { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }
-  .controls { display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: center; }
+  /* 文ごとに改行する（「POCTA だけの」と「カラー・バリアブルフォント」が離れないように） */
+  .lead span { display: block; }
+  /* 1段目に軸のスライダー、2段目に味のボタン */
+  .controls { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  .axes { display: flex; flex-wrap: wrap; gap: 16px 40px; }
   .axis { display: grid; grid-template-columns: auto 220px 34px; gap: 12px; align-items: center; }
   .axis span { font-size: 15px; }
   .axis output { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; text-align: right; }
@@ -79,7 +92,9 @@
   @media (max-width: 760px) {
     .steps { grid-template-columns: repeat(3, 1fr); }
     .menu, .usage { grid-template-columns: 1fr; }
-    .axis { grid-template-columns: auto 1fr 34px; width: 100%; }
+    .lead { font-size: 17px; }
+    .axes, .axis { width: 100%; }
+    .axis { grid-template-columns: auto 1fr 34px; }
   }
   @media (prefers-reduced-motion: reduce) { .play-word span { transition: none; } }
 </style>
@@ -89,11 +104,13 @@
 <header class="hero wrap">
   <p class="title">POCOPOTA SANS</p>
   <div class="pp hero-word" id="hero" contenteditable spellcheck="false" aria-label="入力して試せる見本">PocoPota</div>
-  <p class="lead">とろけて、プリンになる。POCTA だけのカラー・バリアブルフォント。
-    <small>収録文字は P O C T A p o c t a。文字をクリックして、書き換えてみてください。</small></p>
+  <p class="lead"><span>とろけて、プリンになる。</span><span>POCTA だけのカラー・バリアブルフォント。</span>
+    <small><span>収録文字は P O C T A p o c t a。</span><span>文字をクリックして、書き換えてみてください。</span></small></p>
   <div class="controls">
-    <label class="axis"><span>とろけ</span><input type="range" id="melt" min="0" max="100" value="0"><output id="melt-v">0</output></label>
-    <label class="axis"><span>プリン</span><input type="range" id="pdng" min="0" max="100" value="0"><output id="pdng-v">0</output></label>
+    <div class="axes">
+      <label class="axis"><span>とろけ</span><input type="range" id="melt" min="0" max="100" value="0"><output id="melt-v">0</output></label>
+      <label class="axis"><span>プリン</span><input type="range" id="pdng" min="0" max="100" value="0"><output id="pdng-v">0</output></label>
+    </div>
     <div class="flavors" id="flavors">
       <button class="flavor on" data-f="" style="--b:#f3c969;--c:#6e3510"><i></i>ノーマル</button>
       <button class="flavor" data-f="f-ss01" style="--b:#8fae4e;--c:#43571c"><i></i>抹茶</button>
