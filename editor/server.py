@@ -22,7 +22,7 @@ COPYRIGHT = "Copyright 2026 PocoPota (https://github.com/PocoPota/pocopota-sans)
 LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
            "This license is available with a FAQ at: https://openfontlicense.org")
 LICENSE_URL = "https://openfontlicense.org"
-VERSION = (1, 0)   # フォントのバージョン（1.000）。Release のタグ v1.0.0 と合わせる
+VERSION = (1, 100)   # フォントのバージョン（1.100）。Release のタグ v1.1.0 と合わせる
 UNITS_PER_EM = 1000
 METRICS = {"ascender": 800, "descender": -200, "capHeight": 700, "xHeight": 500}
 DEFAULT_ADVANCE = 600
