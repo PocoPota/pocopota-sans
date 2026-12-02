@@ -2,7 +2,7 @@
 
 ![PocoPota Sans](docs/images/hero.png)
 
-とろけて、プリンになるカラー・バリアブルフォントです。現在のバージョンは **v1.1.0** です。
+とろけて、プリンになるカラー・バリアブルフォントです。現在のバージョンは **v1.1.1** です。
 
 **デモ：https://pocopota.github.io/pocopota-sans/**
 
