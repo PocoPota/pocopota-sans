@@ -30,6 +30,11 @@ SPACE_ADVANCE = 250
 
 GLYPHS = [("P", 0x50), ("O", 0x4F), ("C", 0x43), ("T", 0x54), ("A", 0x41),
           ("p", 0x70), ("o", 0x6F), ("c", 0x63), ("t", 0x74), ("a", 0x61)]
+# 承認済みの欧文拡張。読み込み・再保存で追加文字を落とさない。
+GLYPHS += [('E', 69), ('F', 70), ('I', 73), ('L', 76), ('h', 104), ('l', 108), ('n', 110),
+ ('r', 114), ('i', 105), ('period', 46), ('comma', 44), ('colon', 58),
+ ('semicolon', 59), ('hyphen', 45), ('exclam', 33), ('B', 66), ('D', 68), ('R', 82),
+ ('b', 98), ('q', 113), ('d', 100), ('V', 86), ('v', 118), ('G', 71), ('Q', 81)]
 PARTS = ["body", "caramel"]
 FLAVORS = ["normal", "matcha", "milk", "choco"]  # normal は接尾辞なし
 FEATURE_NAMES = {"matcha": "Matcha", "milk": "Milk", "choco": "Choco"}

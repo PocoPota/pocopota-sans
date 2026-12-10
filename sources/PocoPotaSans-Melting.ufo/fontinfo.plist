@@ -1,30 +1,30 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<dict>
-	<key>ascender</key>
-	<integer>800</integer>
-	<key>capHeight</key>
-	<integer>700</integer>
-	<key>copyright</key>
-	<string>Copyright 2026 PocoPota (https://github.com/PocoPota/pocopota-sans)</string>
-	<key>descender</key>
-	<integer>-200</integer>
-	<key>familyName</key>
-	<string>PocoPota Sans</string>
-	<key>openTypeNameLicense</key>
-	<string>This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org</string>
-	<key>openTypeNameLicenseURL</key>
-	<string>https://openfontlicense.org</string>
-	<key>styleName</key>
-	<string>Melting</string>
-	<key>unitsPerEm</key>
-	<integer>1000</integer>
-	<key>versionMajor</key>
-	<integer>1</integer>
-	<key>versionMinor</key>
-	<integer>101</integer>
-	<key>xHeight</key>
-	<integer>500</integer>
-</dict>
+  <dict>
+    <key>ascender</key>
+    <integer>800</integer>
+    <key>capHeight</key>
+    <integer>700</integer>
+    <key>copyright</key>
+    <string>Copyright 2026 PocoPota (https://github.com/PocoPota/pocopota-sans)</string>
+    <key>descender</key>
+    <integer>-200</integer>
+    <key>familyName</key>
+    <string>PocoPota Sans</string>
+    <key>openTypeNameLicense</key>
+    <string>This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org</string>
+    <key>openTypeNameLicenseURL</key>
+    <string>https://openfontlicense.org</string>
+    <key>styleName</key>
+    <string>Melting</string>
+    <key>unitsPerEm</key>
+    <integer>1000</integer>
+    <key>versionMajor</key>
+    <integer>1</integer>
+    <key>versionMinor</key>
+    <integer>101</integer>
+    <key>xHeight</key>
+    <integer>500</integer>
+  </dict>
 </plist>

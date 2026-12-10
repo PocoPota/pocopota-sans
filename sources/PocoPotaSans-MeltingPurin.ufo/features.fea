@@ -1,9 +1,9 @@
 languagesystem DFLT dflt;
 
-@base = [P O C T A p o c t a];
-@matcha = [P.matcha O.matcha C.matcha T.matcha A.matcha p.matcha o.matcha c.matcha t.matcha a.matcha];
-@milk = [P.milk O.milk C.milk T.milk A.milk p.milk o.milk c.milk t.milk a.milk];
-@choco = [P.choco O.choco C.choco T.choco A.choco p.choco o.choco c.choco t.choco a.choco];
+@base = [P O C T A p o c t a E F I L h l n r i period comma colon semicolon hyphen exclam B D R b q d V v G Q];
+@matcha = [P.matcha O.matcha C.matcha T.matcha A.matcha p.matcha o.matcha c.matcha t.matcha a.matcha E.matcha F.matcha I.matcha L.matcha h.matcha l.matcha n.matcha r.matcha i.matcha period.matcha comma.matcha colon.matcha semicolon.matcha hyphen.matcha exclam.matcha B.matcha D.matcha R.matcha b.matcha q.matcha d.matcha V.matcha v.matcha G.matcha Q.matcha];
+@milk = [P.milk O.milk C.milk T.milk A.milk p.milk o.milk c.milk t.milk a.milk E.milk F.milk I.milk L.milk h.milk l.milk n.milk r.milk i.milk period.milk comma.milk colon.milk semicolon.milk hyphen.milk exclam.milk B.milk D.milk R.milk b.milk q.milk d.milk V.milk v.milk G.milk Q.milk];
+@choco = [P.choco O.choco C.choco T.choco A.choco p.choco o.choco c.choco t.choco a.choco E.choco F.choco I.choco L.choco h.choco l.choco n.choco r.choco i.choco period.choco comma.choco colon.choco semicolon.choco hyphen.choco exclam.choco B.choco D.choco R.choco b.choco q.choco d.choco V.choco v.choco G.choco Q.choco];
 
 feature ss01 { featureNames { name "Matcha"; }; sub @base by @matcha; } ss01;
 feature ss02 { featureNames { name "Milk"; }; sub @base by @milk; } ss02;
@@ -20,4 +20,29 @@ feature salt {
   sub c from [c.matcha c.milk c.choco];
   sub t from [t.matcha t.milk t.choco];
   sub a from [a.matcha a.milk a.choco];
+  sub E from [E.matcha E.milk E.choco];
+  sub F from [F.matcha F.milk F.choco];
+  sub I from [I.matcha I.milk I.choco];
+  sub L from [L.matcha L.milk L.choco];
+  sub h from [h.matcha h.milk h.choco];
+  sub l from [l.matcha l.milk l.choco];
+  sub n from [n.matcha n.milk n.choco];
+  sub r from [r.matcha r.milk r.choco];
+  sub i from [i.matcha i.milk i.choco];
+  sub period from [period.matcha period.milk period.choco];
+  sub comma from [comma.matcha comma.milk comma.choco];
+  sub colon from [colon.matcha colon.milk colon.choco];
+  sub semicolon from [semicolon.matcha semicolon.milk semicolon.choco];
+  sub hyphen from [hyphen.matcha hyphen.milk hyphen.choco];
+  sub exclam from [exclam.matcha exclam.milk exclam.choco];
+  sub B from [B.matcha B.milk B.choco];
+  sub D from [D.matcha D.milk D.choco];
+  sub R from [R.matcha R.milk R.choco];
+  sub b from [b.matcha b.milk b.choco];
+  sub q from [q.matcha q.milk q.choco];
+  sub d from [d.matcha d.milk d.choco];
+  sub V from [V.matcha V.milk V.choco];
+  sub v from [v.matcha v.milk v.choco];
+  sub G from [G.matcha G.milk G.choco];
+  sub Q from [Q.matcha Q.milk Q.choco];
 } salt;

@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="semicolon.caramel" format="2">
+  <advance width="290"/>
+  <outline>
+    <contour>
+      <point x="60.0" y="75.0" type="curve"/>
+      <point x="93.942857" y="82.487395"/>
+      <point x="94.11521" y="64.317738"/>
+      <point x="127.82944" y="56.290456" type="curve"/>
+      <point x="127.886198" y="56.276942"/>
+      <point x="127.96488" y="56.258298"/>
+      <point x="128.0" y="56.25" type="curve"/>
+      <point x="128.148123" y="56.215"/>
+      <point x="128.296032" y="56.181086"/>
+      <point x="128.44373" y="56.148246" type="curve"/>
+      <point x="128.44464" y="56.148044"/>
+      <point x="128.445549" y="56.147841"/>
+      <point x="128.446459" y="56.147639" type="curve"/>
+      <point x="158.07039" y="49.563452"/>
+      <point x="179.25456" y="86.193847"/>
+      <point x="230.0" y="75.0" type="curve"/>
+      <point x="230.0" y="116.25"/>
+      <point x="191.75" y="150.0"/>
+      <point x="145.0" y="150.0" type="curve"/>
+      <point x="98.25" y="150.0"/>
+      <point x="60.0" y="116.25"/>
+    </contour>
+    <contour>
+      <point x="60.0" y="435.0" type="curve"/>
+      <point x="93.942857" y="442.487395"/>
+      <point x="94.11521" y="424.317738"/>
+      <point x="127.82944" y="416.290456" type="curve"/>
+      <point x="127.886198" y="416.276942"/>
+      <point x="127.96488" y="416.258298"/>
+      <point x="128.0" y="416.25" type="curve"/>
+      <point x="128.134272" y="416.218273"/>
+      <point x="128.268367" y="416.187438"/>
+      <point x="128.40229" y="416.157487" type="curve"/>
+      <point x="128.420246" y="416.153471"/>
+      <point x="128.438199" y="416.149471"/>
+      <point x="128.456149" y="416.145487" type="curve"/>
+      <point x="158.07501" y="409.571439"/>
+      <point x="179.260093" y="446.192627"/>
+      <point x="230.0" y="435.0" type="curve"/>
+      <point x="230.0" y="476.25"/>
+      <point x="191.75" y="510.0"/>
+      <point x="145.0" y="510.0" type="curve"/>
+      <point x="98.25" y="510.0"/>
+      <point x="60.0" y="476.25"/>
+    </contour>
+  </outline>
+</glyph>

@@ -16,6 +16,18 @@
     <string>A_.matcha.glif</string>
     <key>A.milk</key>
     <string>A_.milk.glif</string>
+    <key>B</key>
+    <string>B_.glif</string>
+    <key>B.body</key>
+    <string>B_.body.glif</string>
+    <key>B.caramel</key>
+    <string>B_.caramel.glif</string>
+    <key>B.choco</key>
+    <string>B_.choco.glif</string>
+    <key>B.matcha</key>
+    <string>B_.matcha.glif</string>
+    <key>B.milk</key>
+    <string>B_.milk.glif</string>
     <key>C</key>
     <string>C_.glif</string>
     <key>C.body</key>
@@ -28,6 +40,78 @@
     <string>C_.matcha.glif</string>
     <key>C.milk</key>
     <string>C_.milk.glif</string>
+    <key>D</key>
+    <string>D_.glif</string>
+    <key>D.body</key>
+    <string>D_.body.glif</string>
+    <key>D.caramel</key>
+    <string>D_.caramel.glif</string>
+    <key>D.choco</key>
+    <string>D_.choco.glif</string>
+    <key>D.matcha</key>
+    <string>D_.matcha.glif</string>
+    <key>D.milk</key>
+    <string>D_.milk.glif</string>
+    <key>E</key>
+    <string>E_.glif</string>
+    <key>E.body</key>
+    <string>E_.body.glif</string>
+    <key>E.caramel</key>
+    <string>E_.caramel.glif</string>
+    <key>E.choco</key>
+    <string>E_.choco.glif</string>
+    <key>E.matcha</key>
+    <string>E_.matcha.glif</string>
+    <key>E.milk</key>
+    <string>E_.milk.glif</string>
+    <key>F</key>
+    <string>F_.glif</string>
+    <key>F.body</key>
+    <string>F_.body.glif</string>
+    <key>F.caramel</key>
+    <string>F_.caramel.glif</string>
+    <key>F.choco</key>
+    <string>F_.choco.glif</string>
+    <key>F.matcha</key>
+    <string>F_.matcha.glif</string>
+    <key>F.milk</key>
+    <string>F_.milk.glif</string>
+    <key>G</key>
+    <string>G_.glif</string>
+    <key>G.body</key>
+    <string>G_.body.glif</string>
+    <key>G.caramel</key>
+    <string>G_.caramel.glif</string>
+    <key>G.choco</key>
+    <string>G_.choco.glif</string>
+    <key>G.matcha</key>
+    <string>G_.matcha.glif</string>
+    <key>G.milk</key>
+    <string>G_.milk.glif</string>
+    <key>I</key>
+    <string>I_.glif</string>
+    <key>I.body</key>
+    <string>I_.body.glif</string>
+    <key>I.caramel</key>
+    <string>I_.caramel.glif</string>
+    <key>I.choco</key>
+    <string>I_.choco.glif</string>
+    <key>I.matcha</key>
+    <string>I_.matcha.glif</string>
+    <key>I.milk</key>
+    <string>I_.milk.glif</string>
+    <key>L</key>
+    <string>L_.glif</string>
+    <key>L.body</key>
+    <string>L_.body.glif</string>
+    <key>L.caramel</key>
+    <string>L_.caramel.glif</string>
+    <key>L.choco</key>
+    <string>L_.choco.glif</string>
+    <key>L.matcha</key>
+    <string>L_.matcha.glif</string>
+    <key>L.milk</key>
+    <string>L_.milk.glif</string>
     <key>O</key>
     <string>O_.glif</string>
     <key>O.body</key>
@@ -52,6 +136,30 @@
     <string>P_.matcha.glif</string>
     <key>P.milk</key>
     <string>P_.milk.glif</string>
+    <key>Q</key>
+    <string>Q_.glif</string>
+    <key>Q.body</key>
+    <string>Q_.body.glif</string>
+    <key>Q.caramel</key>
+    <string>Q_.caramel.glif</string>
+    <key>Q.choco</key>
+    <string>Q_.choco.glif</string>
+    <key>Q.matcha</key>
+    <string>Q_.matcha.glif</string>
+    <key>Q.milk</key>
+    <string>Q_.milk.glif</string>
+    <key>R</key>
+    <string>R_.glif</string>
+    <key>R.body</key>
+    <string>R_.body.glif</string>
+    <key>R.caramel</key>
+    <string>R_.caramel.glif</string>
+    <key>R.choco</key>
+    <string>R_.choco.glif</string>
+    <key>R.matcha</key>
+    <string>R_.matcha.glif</string>
+    <key>R.milk</key>
+    <string>R_.milk.glif</string>
     <key>T</key>
     <string>T_.glif</string>
     <key>T.body</key>
@@ -64,6 +172,18 @@
     <string>T_.matcha.glif</string>
     <key>T.milk</key>
     <string>T_.milk.glif</string>
+    <key>V</key>
+    <string>V_.glif</string>
+    <key>V.body</key>
+    <string>V_.body.glif</string>
+    <key>V.caramel</key>
+    <string>V_.caramel.glif</string>
+    <key>V.choco</key>
+    <string>V_.choco.glif</string>
+    <key>V.matcha</key>
+    <string>V_.matcha.glif</string>
+    <key>V.milk</key>
+    <string>V_.milk.glif</string>
     <key>a</key>
     <string>a.glif</string>
     <key>a.body</key>
@@ -76,6 +196,18 @@
     <string>a.matcha.glif</string>
     <key>a.milk</key>
     <string>a.milk.glif</string>
+    <key>b</key>
+    <string>b.glif</string>
+    <key>b.body</key>
+    <string>b.body.glif</string>
+    <key>b.caramel</key>
+    <string>b.caramel.glif</string>
+    <key>b.choco</key>
+    <string>b.choco.glif</string>
+    <key>b.matcha</key>
+    <string>b.matcha.glif</string>
+    <key>b.milk</key>
+    <string>b.milk.glif</string>
     <key>c</key>
     <string>c.glif</string>
     <key>c.body</key>
@@ -88,6 +220,114 @@
     <string>c.matcha.glif</string>
     <key>c.milk</key>
     <string>c.milk.glif</string>
+    <key>colon</key>
+    <string>colon.glif</string>
+    <key>colon.body</key>
+    <string>colon.body.glif</string>
+    <key>colon.caramel</key>
+    <string>colon.caramel.glif</string>
+    <key>colon.choco</key>
+    <string>colon.choco.glif</string>
+    <key>colon.matcha</key>
+    <string>colon.matcha.glif</string>
+    <key>colon.milk</key>
+    <string>colon.milk.glif</string>
+    <key>comma</key>
+    <string>comma.glif</string>
+    <key>comma.body</key>
+    <string>comma.body.glif</string>
+    <key>comma.caramel</key>
+    <string>comma.caramel.glif</string>
+    <key>comma.choco</key>
+    <string>comma.choco.glif</string>
+    <key>comma.matcha</key>
+    <string>comma.matcha.glif</string>
+    <key>comma.milk</key>
+    <string>comma.milk.glif</string>
+    <key>d</key>
+    <string>d.glif</string>
+    <key>d.body</key>
+    <string>d.body.glif</string>
+    <key>d.caramel</key>
+    <string>d.caramel.glif</string>
+    <key>d.choco</key>
+    <string>d.choco.glif</string>
+    <key>d.matcha</key>
+    <string>d.matcha.glif</string>
+    <key>d.milk</key>
+    <string>d.milk.glif</string>
+    <key>exclam</key>
+    <string>exclam.glif</string>
+    <key>exclam.body</key>
+    <string>exclam.body.glif</string>
+    <key>exclam.caramel</key>
+    <string>exclam.caramel.glif</string>
+    <key>exclam.choco</key>
+    <string>exclam.choco.glif</string>
+    <key>exclam.matcha</key>
+    <string>exclam.matcha.glif</string>
+    <key>exclam.milk</key>
+    <string>exclam.milk.glif</string>
+    <key>h</key>
+    <string>h.glif</string>
+    <key>h.body</key>
+    <string>h.body.glif</string>
+    <key>h.caramel</key>
+    <string>h.caramel.glif</string>
+    <key>h.choco</key>
+    <string>h.choco.glif</string>
+    <key>h.matcha</key>
+    <string>h.matcha.glif</string>
+    <key>h.milk</key>
+    <string>h.milk.glif</string>
+    <key>hyphen</key>
+    <string>hyphen.glif</string>
+    <key>hyphen.body</key>
+    <string>hyphen.body.glif</string>
+    <key>hyphen.caramel</key>
+    <string>hyphen.caramel.glif</string>
+    <key>hyphen.choco</key>
+    <string>hyphen.choco.glif</string>
+    <key>hyphen.matcha</key>
+    <string>hyphen.matcha.glif</string>
+    <key>hyphen.milk</key>
+    <string>hyphen.milk.glif</string>
+    <key>i</key>
+    <string>i.glif</string>
+    <key>i.body</key>
+    <string>i.body.glif</string>
+    <key>i.caramel</key>
+    <string>i.caramel.glif</string>
+    <key>i.choco</key>
+    <string>i.choco.glif</string>
+    <key>i.matcha</key>
+    <string>i.matcha.glif</string>
+    <key>i.milk</key>
+    <string>i.milk.glif</string>
+    <key>l</key>
+    <string>l.glif</string>
+    <key>l.body</key>
+    <string>l.body.glif</string>
+    <key>l.caramel</key>
+    <string>l.caramel.glif</string>
+    <key>l.choco</key>
+    <string>l.choco.glif</string>
+    <key>l.matcha</key>
+    <string>l.matcha.glif</string>
+    <key>l.milk</key>
+    <string>l.milk.glif</string>
+    <key>n</key>
+    <string>n.glif</string>
+    <key>n.body</key>
+    <string>n.body.glif</string>
+    <key>n.caramel</key>
+    <string>n.caramel.glif</string>
+    <key>n.choco</key>
+    <string>n.choco.glif</string>
+    <key>n.matcha</key>
+    <string>n.matcha.glif</string>
+    <key>n.milk</key>
+    <string>n.milk.glif</string>
     <key>o</key>
     <string>o.glif</string>
     <key>o.body</key>
@@ -112,6 +352,54 @@
     <string>p.matcha.glif</string>
     <key>p.milk</key>
     <string>p.milk.glif</string>
+    <key>period</key>
+    <string>period.glif</string>
+    <key>period.body</key>
+    <string>period.body.glif</string>
+    <key>period.caramel</key>
+    <string>period.caramel.glif</string>
+    <key>period.choco</key>
+    <string>period.choco.glif</string>
+    <key>period.matcha</key>
+    <string>period.matcha.glif</string>
+    <key>period.milk</key>
+    <string>period.milk.glif</string>
+    <key>q</key>
+    <string>q.glif</string>
+    <key>q.body</key>
+    <string>q.body.glif</string>
+    <key>q.caramel</key>
+    <string>q.caramel.glif</string>
+    <key>q.choco</key>
+    <string>q.choco.glif</string>
+    <key>q.matcha</key>
+    <string>q.matcha.glif</string>
+    <key>q.milk</key>
+    <string>q.milk.glif</string>
+    <key>r</key>
+    <string>r.glif</string>
+    <key>r.body</key>
+    <string>r.body.glif</string>
+    <key>r.caramel</key>
+    <string>r.caramel.glif</string>
+    <key>r.choco</key>
+    <string>r.choco.glif</string>
+    <key>r.matcha</key>
+    <string>r.matcha.glif</string>
+    <key>r.milk</key>
+    <string>r.milk.glif</string>
+    <key>semicolon</key>
+    <string>semicolon.glif</string>
+    <key>semicolon.body</key>
+    <string>semicolon.body.glif</string>
+    <key>semicolon.caramel</key>
+    <string>semicolon.caramel.glif</string>
+    <key>semicolon.choco</key>
+    <string>semicolon.choco.glif</string>
+    <key>semicolon.matcha</key>
+    <string>semicolon.matcha.glif</string>
+    <key>semicolon.milk</key>
+    <string>semicolon.milk.glif</string>
     <key>space</key>
     <string>space.glif</string>
     <key>t</key>
@@ -126,5 +414,17 @@
     <string>t.matcha.glif</string>
     <key>t.milk</key>
     <string>t.milk.glif</string>
+    <key>v</key>
+    <string>v.glif</string>
+    <key>v.body</key>
+    <string>v.body.glif</string>
+    <key>v.caramel</key>
+    <string>v.caramel.glif</string>
+    <key>v.choco</key>
+    <string>v.choco.glif</string>
+    <key>v.matcha</key>
+    <string>v.matcha.glif</string>
+    <key>v.milk</key>
+    <string>v.milk.glif</string>
   </dict>
 </plist>
